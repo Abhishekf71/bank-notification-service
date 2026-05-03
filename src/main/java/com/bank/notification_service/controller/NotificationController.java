@@ -6,6 +6,8 @@ import com.bank.notification_service.service.NotificationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +25,9 @@ public class NotificationController {
 
     @Operation(summary = "Send a notification")
     @PostMapping
-    public Notification sendNotification(@Valid @RequestBody NotificationRequestDto request) {
-        return service.sendNotification(request);
+    public ResponseEntity<Notification> sendNotification(@Valid @RequestBody NotificationRequestDto request) {
+        Notification notification = service.sendNotification(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(notification);
     }
 
     @Operation(summary = "Get all notifications")
